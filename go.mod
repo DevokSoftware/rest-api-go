@@ -1,4 +1,4 @@
-module example/rest-api-go
+module url-shortener
 
 go 1.25.0
 
