@@ -30,6 +30,10 @@ func (s *URLService) CreateShortURL(longURL string) (string, error) {
 	return "https://short.ly/" + code, nil
 }
 
+func (s *URLService) GetLongURL(code string) (string, error) {
+	return s.repo.Find(code)
+}
+
 // Example short code generator
 func generateCode(length int) string {
 	rand.Seed(time.Now().UnixNano())

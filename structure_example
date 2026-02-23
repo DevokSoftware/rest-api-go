@@ -1,0 +1,39 @@
+/my-saas
+├── cmd/
+│   ├── api/                 # Main API service
+│   │   └── main.go
+│   ├── worker/              # Background jobs, analytics, etc.
+│   │   └── main.go
+│   └── migrate/             # Database migration tool
+│       └── main.go
+├── internal/
+│   ├── api/                 # API layer handlers
+│   │   ├── handler/
+│   │   │   └── url_handler.go
+│   │   ├── middleware/
+│   │   │   └── logging.go
+│   │   └── routes.go
+│   ├── service/             # Business logic
+│   │   ├── url_service.go
+│   │   ├── user_service.go
+│   │   └── analytics_service.go
+│   ├── repository/          # Database layer
+│   │   ├── url_repository.go
+│   │   ├── user_repository.go
+│   │   └── analytics_repository.go
+│   ├── model/               # Entities
+│   │   ├── url.go
+│   │   ├── user.go
+│   │   └── click.go
+│   └── utils/               # Shared internal helpers
+│       └── hash.go
+├── pkg/                     # Reusable, external-facing packages
+│   ├── shortener/           # Can be imported by other services
+│   └── validator/
+├── configs/                 # Environment config (YAML, JSON)
+│   └── config.yaml
+├── scripts/                 # DB migrations, cron jobs, setup scripts
+├── docker/                  # Dockerfiles, docker-compose.yml
+├── docs/                    # Documentation
+├── go.mod
+└── go.sum

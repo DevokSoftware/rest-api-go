@@ -34,3 +34,19 @@ func (h *URLHandler) ShortenURL(c *gin.Context) {
 
 	c.JSON(http.StatusCreated, gin.H{"short_url": shortURL})
 }
+
+func (h *URLHandler) GetURL(c *gin.Context) {
+	code := c.Param("code")
+	if code == "" {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Missing short code"})
+		return
+	}
+
+	longURL, err := h.urlService.GetLongURL(code)
+	if err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "URL not found"})
+		return
+	}
+
+	c.Redirect(http.StatusMovedPermanently, longURL)
+}
